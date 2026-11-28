@@ -1,0 +1,53 @@
+{
+  "$schema": "https://antigravity.google/schemas/cli-settings.json",
+  "permissions": {
+    "allow": [
+      "command(npm run)",
+      "command(npm ci)",
+      "command(npm install)",
+      "command(npx biome)",
+      "command(npx tsc)",
+      "command(npx next)",
+      "command(npx serve)",
+      "command(tofu fmt)",
+      "command(tofu validate)",
+      "command(tofu plan)",
+      "command(tofu show)",
+      "command(tofu output)",
+      "command(tflint)",
+      "command(trivy config)",
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(git branch)",
+      "command(git checkout)",
+      "command(git switch)",
+      "command(git add)",
+      "command(git commit)",
+      "command(aws sts get-caller-identity)"
+    ],
+    "ask": [
+      "command(git push)",
+      "command(gh pr create)",
+      "command(gh pr merge)",
+      "command(gh workflow run)",
+      "command(gh variable set)",
+      "command(tofu init)",
+      "command(tofu apply)",
+      "command(aws s3 sync)",
+      "command(aws s3 cp)",
+      "command(aws s3 rm)",
+      "command(aws cloudfront create-invalidation)"
+    ],
+    "deny": [
+      "command(git push origin main)",
+      "command(git push -f)",
+      "command(git push --force)",
+      "command(git reset --hard)",
+      "command(tofu destroy)",
+      "command(tofu apply -auto-approve)",
+      "command(aws s3 rb)",
+      "command(rm -rf)"
+    ]
+  }
+}
