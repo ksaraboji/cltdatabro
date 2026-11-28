@@ -21,5 +21,5 @@
    - Never run `git push`, `aws s3 sync`, `aws cloudfront create-invalidation`, `gh pr merge`, `gh workflow run`, or `tofu apply` autonomously.
    - Stop and ask the user for explicit approval before pushing to GitHub or deploying to any cloud environment.
 7. **Documentation & Diagram Sync:**
-   - Keep `README.md` and `docs/` extensive and technically detailed whenever code, infrastructure, or workflows change.
+   - Keep `README.md` and `docs/` extensive and technically detailed whenever code, infrastructure, workflows, or skills (`.agents/skills/`) change, including documenting any newly added skills in `README.md`.
    - Whenever any new Mermaid diagram is added or updated in Markdown, generate its PNG image in `docs/diagrams/` (`python3 docs/scripts/render_diagrams.py`) and embed it in the document alongside the Mermaid source.

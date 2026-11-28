@@ -217,6 +217,31 @@ python3 docs/scripts/render_diagrams.py
 
 ---
 
+## Agentic Skills & Guardrails
+
+This repository pairs project-level guardrails ([AGENTS.md](AGENTS.md) / [GEMINI.md](GEMINI.md) and [.gemini/antigravity-cli/settings.json](.gemini/antigravity-cli/settings.json)) with specialized skills under `.agents/skills/` and global Antigravity skills:
+
+### Workspace Skills (`.agents/skills/`)
+
+| Skill | Purpose |
+| :--- | :--- |
+| `frontend-foundation` | Next.js 16 static export, React 19, Tailwind v4 OKLCH, `shadcn/ui`, `motion/react`, Biome v2.6+, casual/engaging copy, mobile-first design, and Mac verification gate |
+| `tailwind-4-docs` | Tailwind CSS v4 utilities, `@theme inline` configuration, and v3-to-v4 migration reference |
+| `vercel-react-best-practices` | React and Next.js bundle, rendering, and performance optimization guidelines |
+| `vercel-composition-patterns` | Scalable React 19 component composition patterns (no `React.forwardRef`) |
+| `opentofu-aws-static` | Multi-cloud OpenTofu conventions (`infra/{aws,gcp,azure}/`), `dev` default, strict `dev`/`prod` isolation, and `tofu`/`tflint`/`trivy` validation |
+| `gha-aws-deploy` | Cloud-scoped GitHub Actions workflows, OIDC auth, PR plans, merge applies, and two-pass S3 + CloudFront invalidation |
+| `iam` | AWS IAM roles, least-privilege policies, OIDC trust conditions, and permission troubleshooting |
+| `s3` | AWS S3 bucket management, OAC policies, encryption, and static asset hosting |
+| `aws-well-architected-review` | AWS Well-Architected Framework reviews and guardrail generation |
+
+### Global, Built-In & Plugin Skills
+
+- **Global AWS Skills (`~/.agents/skills/`):** `amazon-bedrock`, `aws-ai-ml`, `aws-amplify`, `aws-auth`, `aws-billing-and-cost-management`, `aws-compute`, `aws-containers`, `aws-database`, `aws-deployment`, `aws-iam`, `aws-investigation`, `aws-messaging-and-streaming`, `aws-networking`, `aws-observability`, `aws-sdk-js-v3-usage`, `aws-sdk-python-usage`, `aws-security`, `aws-serverless`, `aws-storage`, `launch-with-aws`, `signing-in-to-aws`.
+- **Antigravity Built-in & Gemini Skills:** `agy-customizations`, `antigravity-guide`, `automation`, `migrate-agent-settings`, `migrate-workflows`, `run-workflow`, `swarm`, `gemini-api-cli`, `gemini-api-dev`, `gemini-live-api-dev`, `gemini-omni-flash-api`.
+
+---
+
 ## Portfolio Content Roadmap
 
 This repository is structured to expand cleanly with:
