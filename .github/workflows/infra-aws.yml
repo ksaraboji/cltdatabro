@@ -50,34 +50,14 @@ defaults:
     working-directory: infra/aws/site
 
 jobs:
-  opentofu:
-    name: >-
-      OpenTofu ${{
-        github.event_name == 'workflow_dispatch' && format('{0} ({1})', inputs.action, inputs.environment) ||
-        github.event_name == 'pull_request' && format('plan ({0})', github.base_ref == 'main' && 'prod' || 'dev') ||
-        format('apply ({0})', github.ref_name == 'main' && 'prod' || 'dev')
-      }}
+  pr-plan:
+    if: github.event_name == 'pull_request'
+    name: "OpenTofu plan (${{ github.base_ref == 'main' && 'prod' || 'dev' }})"
     runs-on: ubuntu-latest
-    environment: >-
-      ${{
-        github.event_name == 'workflow_dispatch' && inputs.environment ||
-        (github.base_ref == 'main' || github.ref_name == 'main') && 'prod' ||
-        'dev'
-      }}
 
     env:
-      TARGET_ENV: >-
-        ${{
-          github.event_name == 'workflow_dispatch' && inputs.environment ||
-          (github.base_ref == 'main' || github.ref_name == 'main') && 'prod' ||
-          'dev'
-        }}
-      TOFU_ACTION: >-
-        ${{
-          github.event_name == 'workflow_dispatch' && inputs.action ||
-          github.event_name == 'pull_request' && 'plan' ||
-          'apply'
-        }}
+      TARGET_ENV: "${{ github.base_ref == 'main' && 'prod' || 'dev' }}"
+      TOFU_ROLE_ARN: "${{ github.base_ref == 'main' && vars.AWS_TOFU_ROLE_ARN_PROD || vars.AWS_TOFU_ROLE_ARN_DEV }}"
 
     steps:
       - name: Checkout repository
@@ -86,7 +66,7 @@ jobs:
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_TOFU_ROLE_ARN }}
+          role-to-assume: ${{ env.TOFU_ROLE_ARN }}
           aws-region: us-east-1
 
       - name: Setup OpenTofu
@@ -117,7 +97,6 @@ jobs:
             -out=tfplan | tee plan.txt
 
       - name: Comment PR with OpenTofu plan
-        if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
@@ -155,6 +134,68 @@ jobs:
       - name: Fail if plan failed
         if: steps.plan.outcome == 'failure'
         run: exit 1
+
+  apply:
+    if: github.event_name != 'pull_request'
+    name: >-
+      OpenTofu ${{
+        github.event_name == 'workflow_dispatch' && format('{0} ({1})', inputs.action, inputs.environment) ||
+        format('apply ({0})', github.ref_name == 'main' && 'prod' || 'dev')
+      }}
+    runs-on: ubuntu-latest
+    environment: >-
+      ${{
+        github.event_name == 'workflow_dispatch' && inputs.environment ||
+        github.ref_name == 'main' && 'prod' ||
+        'dev'
+      }}
+
+    env:
+      TARGET_ENV: >-
+        ${{
+          github.event_name == 'workflow_dispatch' && inputs.environment ||
+          github.ref_name == 'main' && 'prod' ||
+          'dev'
+        }}
+      TOFU_ACTION: >-
+        ${{
+          github.event_name == 'workflow_dispatch' && inputs.action ||
+          'apply'
+        }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_TOFU_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.8.8
+
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+
+      - name: Initialize OpenTofu
+        run: |
+          tofu init \
+            -backend-config="envs/${TARGET_ENV}.hcl" \
+            -backend-config="bucket=${{ vars.TOFU_STATE_BUCKET }}"
+
+      - name: Validate configuration
+        run: tofu validate
+
+      - name: Plan infrastructure
+        run: |
+          tofu plan \
+            -var-file="envs/${TARGET_ENV}.tfvars" \
+            -no-color \
+            -out=tfplan
 
       - name: Apply infrastructure
         if: env.TOFU_ACTION == 'apply'
