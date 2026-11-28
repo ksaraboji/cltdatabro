@@ -4,19 +4,25 @@ variable "github_repo" {
   default     = "ksaraboji/cltdatabro"
 }
 
+variable "github_oidc_sub_prefix" {
+  description = "GitHub OIDC subject prefix (uses immutable owner@id/repo@id format when enabled)"
+  type        = string
+  default     = "repo:ksaraboji@255696633/cltdatabro@1473688572"
+}
+
 locals {
   tofu_environments = {
     dev = {
       sub_claims = [
-        "repo:${var.github_repo}:environment:dev",
-        "repo:${var.github_repo}:pull_request"
+        "${var.github_oidc_sub_prefix}:environment:dev",
+        "${var.github_oidc_sub_prefix}:pull_request"
       ]
       state_prefix = "aws/dev/*"
     }
     prod = {
       sub_claims = [
-        "repo:${var.github_repo}:environment:prod",
-        "repo:${var.github_repo}:pull_request"
+        "${var.github_oidc_sub_prefix}:environment:prod",
+        "${var.github_oidc_sub_prefix}:pull_request"
       ]
       state_prefix = "aws/prod/*"
     }
@@ -24,10 +30,10 @@ locals {
 
   deploy_environments = {
     dev = {
-      sub_claims = ["repo:${var.github_repo}:environment:dev"]
+      sub_claims = ["${var.github_oidc_sub_prefix}:environment:dev"]
     }
     prod = {
-      sub_claims = ["repo:${var.github_repo}:environment:prod"]
+      sub_claims = ["${var.github_oidc_sub_prefix}:environment:prod"]
     }
   }
 }

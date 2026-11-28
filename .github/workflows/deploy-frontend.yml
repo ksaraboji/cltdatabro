@@ -53,22 +53,37 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if frontend is initialized
+        id: check_frontend
+        run: |
+          if [ -f "package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No package.json found; skipping frontend build gate."
+          fi
+
       - name: Setup Node.js
+        if: steps.check_frontend.outputs.exists == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npm ci
 
       - name: Run Biome CI checks
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npx biome ci .
 
       - name: Run TypeScript type check
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npx tsc --noEmit
 
       - name: Build static export
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npm run build
 
   build-and-deploy:
@@ -101,31 +116,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if frontend is initialized
+        id: check_frontend
+        run: |
+          if [ -f "package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No package.json found; skipping frontend build gate."
+          fi
+
       - name: Setup Node.js
+        if: steps.check_frontend.outputs.exists == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npm ci
 
       - name: Run Biome CI checks
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npx biome ci .
 
       - name: Run TypeScript type check
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npx tsc --noEmit
 
       - name: Build static export
+        if: steps.check_frontend.outputs.exists == 'true'
         run: npm run build
 
       - name: Configure AWS credentials via OIDC
+        if: steps.check_frontend.outputs.exists == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: us-east-1
 
       - name: Two-pass S3 sync
+        if: steps.check_frontend.outputs.exists == 'true'
         env:
           S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
         run: |
@@ -141,6 +173,7 @@ jobs:
             --cache-control "public,max-age=0,must-revalidate"
 
       - name: Invalidate CloudFront distribution
+        if: steps.check_frontend.outputs.exists == 'true'
         env:
           CLOUDFRONT_DIST_ID: ${{ vars.CLOUDFRONT_DIST_ID }}
         run: |
