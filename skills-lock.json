@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "aws-well-architected-review": {
+      "source": "aws/agent-toolkit-for-aws",
+      "commit": "f093b5b973afc21a03c393a97f248f3007d03fe8",
+      "sourceType": "github",
+      "skillPath": "skills/core-skills/aws-well-architected-review/SKILL.md",
+      "computedHash": "b906ab59a73d274c059d089a9368b33053defd13b4a95550f0fc957c9a617025"
+    },
+    "iam": {
+      "source": "itsmostafa/aws-agent-skills",
+      "commit": "3ee171adbe5ce02086fec9fde0b437a30958f34f",
+      "sourceType": "github",
+      "skillPath": "skills/iam/SKILL.md",
+      "computedHash": "611130d4f4b136ca3511abb7ffd8035f2fb6e25d8cfa9814aa68b151e11dbe6c"
+    },
+    "s3": {
+      "source": "itsmostafa/aws-agent-skills",
+      "commit": "3ee171adbe5ce02086fec9fde0b437a30958f34f",
+      "sourceType": "github",
+      "skillPath": "skills/s3/SKILL.md",
+      "computedHash": "7a17d1d7303b355a1c2bf19e557a3710d5b4d8cdffc3eb426a9a74c562b8e97f"
+    },
+    "tailwind-4-docs": {
+      "source": "Lombiq/Tailwind-Agent-Skills",
+      "commit": "634ec184c36e495fae1d8cf7975df7e6969e3a89",
+      "sourceType": "github",
+      "skillPath": "skills/tailwind-4-docs/SKILL.md",
+      "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299"
+    }
+  }
+}

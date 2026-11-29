@@ -1,0 +1,104 @@
+# ==============================================================================
+# Next.js 16 & Static Export (AWS S3)
+# ==============================================================================
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# ==============================================================================
+# Node.js, Package Managers & Tooling (Biome / Testing)
+# ==============================================================================
+node_modules/
+.npm/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.biome/
+coverage/
+.nyc_output/
+
+# ==============================================================================
+# Environment & Secret Files (Keep .env.example tracked)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# ==============================================================================
+# OpenTofu & Terraform (AWS, GCP, Azure)
+# ==============================================================================
+# Local provider & module cache directories
+**/.terraform/
+
+# Local state files & backups (use remote S3 state instead)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Saved plan binaries & plan text dumps
+tfplan
+*.tfplan
+plan.txt
+
+# Crash logs & override files
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.tofurc
+tofu.rc
+
+# Note: Keep .terraform.lock.hcl committed for reproducible provider versions
+
+# ==============================================================================
+# IDEs, Editors & Agent Scratch Files
+# ==============================================================================
+# VS Code (ignore local machine state, keep shared workspace settings if added)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains / Vim / Swap files
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# macOS System Files
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
