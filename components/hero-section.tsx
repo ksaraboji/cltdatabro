@@ -52,14 +52,14 @@ export function HeroSection() {
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
             <Button size="lg" asChild>
-              <a href="#tools">
+              <a href="#tools" title="Jump to The Toolbox">
                 <Zap className="size-4" />
                 Play with Tools
                 <ArrowRight className="size-4" />
               </a>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <a href="#certs-learning">
+              <a href="#certs-learning" title="Jump to Receipts & Rabbit Holes">
                 <Award className="text-primary size-4" />
                 Receipts &amp; Rabbit Holes
               </a>
@@ -71,7 +71,11 @@ export function HeroSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3">
-            <div className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm">
+            <motion.div
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 350, damping: 24 }}
+              className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm"
+            >
               <Bot className="text-primary size-4.5 shrink-0" />
               <div className="text-xs sm:text-sm">
                 <p className="font-semibold">AI Skills, Zero Vibe Coding</p>
@@ -79,9 +83,13 @@ export function HeroSection() {
                   Spec-driven agents, strict checks, no guesswork
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm">
+            <motion.div
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 350, damping: 24 }}
+              className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm"
+            >
               <ShieldCheck className="text-browser size-4.5 shrink-0" />
               <div className="text-xs sm:text-sm">
                 <p className="font-semibold">Privacy-First by Default</p>
@@ -89,9 +97,13 @@ export function HeroSection() {
                   Local in your tab—loudly flagged when a server runs
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm">
+            <motion.div
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 350, damping: 24 }}
+              className="border-border/70 bg-card/75 flex items-center gap-3 rounded-2xl border px-4 py-3 backdrop-blur-sm"
+            >
               <Cloud className="text-cloud size-4.5 shrink-0" />
               <div className="text-xs sm:text-sm">
                 <p className="font-semibold">Serverless Multi-Cloud</p>
@@ -99,7 +111,7 @@ export function HeroSection() {
                   AWS, GCP &amp; Azure backends when muscle is needed
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

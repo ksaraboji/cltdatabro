@@ -20,6 +20,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
+          title="cltdatabro — Home"
           className="group flex items-center gap-2.5 font-semibold tracking-tight"
           onClick={() => setMobileOpen(false)}
         >
@@ -56,6 +57,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            title={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? (
               <X className="size-4" />

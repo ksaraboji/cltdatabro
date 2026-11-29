@@ -106,11 +106,21 @@ export function ToolCard({ tool }: { tool: ToolEntry }) {
         <div>
           <CardHeader className="gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge variant={isBrowser ? "browser" : "cloud"}>
+              <Badge
+                variant={isBrowser ? "browser" : "cloud"}
+                title={
+                  isBrowser
+                    ? "Runs 100% locally in your browser"
+                    : "Powered by cloud/serverless compute"
+                }
+              >
                 <RuntimeIcon className="size-3" />
                 {RUNTIME_META[tool.runtime].badgeLabel}
               </Badge>
-              <span className="text-muted-foreground font-mono text-[11px]">
+              <span
+                title={`Tool status: ${STATUS_LABEL[tool.status]}`}
+                className="text-muted-foreground font-mono text-[11px]"
+              >
                 {STATUS_LABEL[tool.status]}
               </span>
             </div>
@@ -120,6 +130,7 @@ export function ToolCard({ tool }: { tool: ToolEntry }) {
               <Link
                 href={tool.href}
                 aria-label={`Open ${tool.name}`}
+                title={`Open ${tool.name}`}
                 className="text-muted-foreground hover:bg-accent hover:text-foreground rounded-lg p-1 transition-colors"
               >
                 <ArrowUpRight className="size-4" />
