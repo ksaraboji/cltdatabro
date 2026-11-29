@@ -36,7 +36,7 @@ flowchart LR
 #### Key Infrastructure Design Decisions
 
 - **Two-Module Split (`bootstrap/` vs. `site/`):**
-  - `infra/aws/bootstrap/` is applied manually once per AWS account to create the versioned, encrypted S3 remote state bucket (`cltdatabro-tofu-state-<account_id>`), the Route 53 Hosted Zone (`cltdatabro.com`), the GitHub Actions OIDC Identity Provider (`token.actions.githubusercontent.com`), and four environment-scoped IAM roles.
+  - `infra/aws/bootstrap/` is applied manually once per AWS account to create the versioned, encrypted S3 remote state bucket (`cltdatabro-tofu-state-<account_id>`), the Route 53 Hosted Zone (`cltdatabro.com`) with Hostinger email DNS records (`MX`, `SPF`, `DKIM`, `DMARC` in `route53_email.tf`), the GitHub Actions OIDC Identity Provider (`token.actions.githubusercontent.com`), and four environment-scoped IAM roles.
   - `infra/aws/site/` is CI/CD-managed per environment (`dev` and `prod`) using remote S3 state keys `aws/dev/site.tfstate` and `aws/prod/site.tfstate`.
 - **Strict `dev` vs. `prod` Resource Isolation:**
   - Every runtime resource is distinct per environment (`cltdatabro-site-dev-<account_id>` vs. `cltdatabro-site-prod-<account_id>`, separate CloudFront distributions, OACs, CloudFront Functions, Response Headers Policies, ACM certificates, and Route 53 Alias records). Runtime resources are never shared between `dev` and `prod`.
@@ -150,7 +150,7 @@ flowchart TD
 │       └── render_diagrams.py      # Renders <!-- diagram: <name> --> Mermaid blocks to PNGs
 ├── infra/
 │   ├── aws/
-│   │   ├── bootstrap/              # One-time manual apply: S3 state bucket, Route 53 zone, GitHub OIDC & IAM roles
+│   │   ├── bootstrap/              # One-time manual apply: S3 state bucket, Route 53 zone & email DNS, GitHub OIDC & IAM roles
 │   │   └── site/                   # CI/CD-managed per env: private S3, CloudFront OAC, ACM (us-east-1), Route 53
 │   │       └── envs/               # dev.hcl, dev.tfvars, prod.hcl, prod.tfvars
 │   ├── gcp/
