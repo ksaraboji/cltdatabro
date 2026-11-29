@@ -51,7 +51,7 @@ export function SocialLinks({ compact = false }: { compact?: boolean }) {
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
-          title="GitHub"
+          title="GitHub (github.com/ksaraboji)"
         >
           <GitHubIcon className="size-4" />
         </a>
@@ -62,7 +62,7 @@ export function SocialLinks({ compact = false }: { compact?: boolean }) {
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
-          title="LinkedIn"
+          title="LinkedIn (linkedin.com/in/ksaraboji)"
         >
           <LinkedInIcon className="size-4" />
         </a>

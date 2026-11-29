@@ -24,16 +24,19 @@ description: Scaffolds and updates Next.js 16 App Router pages, React 19 compone
    - Pass `ref` directly as a standard component prop; never wrap new components in `React.forwardRef`.
    - Build accessible, composable UI primitives using `shadcn/ui` + Radix UI and preserve `data-slot` attributes.
 
-5. **Motion & Lucide Icons:**
+5. **Motion, Tooltips & Lucide Icons:**
    - Import `motion` from `"motion/react"` in Client Components (`"use client"`) or `import * as motion from "motion/react-client"` for lightweight static wrapper elements. Never import from legacy `"framer-motion"`.
-   - Import individual icons directly from `"lucide-react"`.
+   - **Subtle Animations:** Add tasteful, cohesive `motion/react` animations wherever applicable (spring entrances, `whileInView` with `viewport={{ once: true, amount: 0.2 }}`, subtle `whileHover` lifts on cards, and `layoutId` tab indicators)—keep motion purposeful and never noisy.
+   - **Tooltips & Accessibility:** Add descriptive `title` tooltips (alongside `aria-label` for icon-only controls) on all interactive buttons, social links, runtime/status badges, navigation links, and CTAs.
+   - Import individual icons directly from `"lucide-react"` (note: brand icons like GitHub/LinkedIn are not in `lucide-react` v1+; keep custom SVGs in `components/social-icons.tsx` and config in `data/site.ts`).
 
 6. **Voice, Tone & Mobile-First Responsive Design:**
    - **Tone & Copy (`cltdatabro` voice):** Keep copy casual, witty, authentic, and grown-up—never stiff/corporate, never generic/bland, and never kiddish (e.g., avoid phrases like "data toys"). Match the site's voice (*"Data Engineer by Day · AI Tinkerer by Night"*, *"The Toolbox"*, *"Receipts & Rabbit Holes"*, *"© 2026 cltdatabro. Powered by coffee & commits."*), spotlighting spec-driven AI skills (no vibe coding), privacy-first browser-only defaults (loudly flagging server-backed tools), and serverless multi-cloud backends, paired with intentional Lucide icons.
+   - **Extensible Registries (`data/`):** Keep tools (`data/tools.ts`), certifications (`data/certifications.ts`), learning logs (`data/learning.ts`), and site/social links (`data/site.ts`) in typed registries rather than hardcoding them inside JSX.
    - **Mobile-First Layout:** Design mobile-first and verify responsive behavior across mobile, tablet, and desktop breakpoints.
 
 7. **Biome v2.6+ (`biome.json`):**
-   - Use `@biomejs/biome` (v2.6+) as the single linter and formatter with native Tailwind CSS v4 class sorting (`tailwind.stylesheet` configured to point to `app/globals.css`).
+   - Use `@biomejs/biome` (v2.6+) as the single linter and formatter with Tailwind CSS v4 directive parsing (`css.parser.tailwindDirectives: true`) and `useTailwindSortedClasses`, excluding `!out`, `!.next`, `!node_modules`, `!infra`, and `!.agents` so upstream skill docs are not churned.
 
 8. **Local Mac Verification Gate (Mandatory Before `git push` or Cloud Deploy):**
    - Run static checks and compile the static export:

@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   domain: "cltdatabro.com",
   social: {
     github: "https://github.com/ksaraboji",
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    linkedin: "https://www.linkedin.com/in/ksaraboji/",
     email: "mailto:kumar.saraboji@cltdatabro.com",
     emailAddress: "kumar.saraboji@cltdatabro.com",
   },
