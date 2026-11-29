@@ -1,4 +1,5 @@
 ---
+
 name: frontend-foundation
 description: Scaffolds and updates Next.js 16 App Router pages, React 19 components, Tailwind CSS v4 OKLCH themes, shadcn/ui primitives, Motion animations, and Biome configs for static S3 export on feature/* branches, verifying locally on macOS before pushing or deploying. Use whenever building or editing frontend code.
 ---
@@ -28,7 +29,7 @@ description: Scaffolds and updates Next.js 16 App Router pages, React 19 compone
    - Import individual icons directly from `"lucide-react"`.
 
 6. **Voice, Tone & Mobile-First Responsive Design:**
-   - **Tone & Copy:** Keep the portfolio's voice casual, engaging, and human—never stiff or overly corporate. Write unique, catchy copy for headers, titles, paragraphs, and footers, paired with expressive, intentional Lucide icons.
+   - **Tone & Copy (`cltdatabro` voice):** Keep copy casual, witty, authentic, and grown-up—never stiff/corporate, never generic/bland, and never kiddish (e.g., avoid phrases like "data toys"). Match the site's voice (*"Data Engineer by Day · AI Tinkerer by Night"*, *"The Toolbox"*, *"Receipts & Rabbit Holes"*, *"© 2026 cltdatabro. Powered by coffee & commits."*), spotlighting spec-driven AI skills (no vibe coding), privacy-first browser-only defaults (loudly flagging server-backed tools), and serverless multi-cloud backends, paired with intentional Lucide icons.
    - **Mobile-First Layout:** Design mobile-first and verify responsive behavior across mobile, tablet, and desktop breakpoints.
 
 7. **Biome v2.6+ (`biome.json`):**
@@ -36,12 +37,14 @@ description: Scaffolds and updates Next.js 16 App Router pages, React 19 compone
 
 8. **Local Mac Verification Gate (Mandatory Before `git push` or Cloud Deploy):**
    - Run static checks and compile the static export:
+
      ```bash
      npx biome check --write .
      npx tsc --noEmit
      npm run build
      ```
    - Verify `out/index.html` exists and serve the exported static directory locally to mirror S3/CloudFront clean-URL routing (avoid `next start`, which does not support `output: "export"`):
+
      ```bash
      npx serve@latest out -l 3000
      ```
